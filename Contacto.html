@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contacto - Night City</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="CSS/style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="CSS/style.css">
 </head>
 <body>
     <header>
@@ -42,108 +43,416 @@
         </nav>
     </header>
         <main>
-            <h2>¿Cómo conseguir un cupo?</h2>
-            <h3>Solicitá tu viaje a la Night City</h3>
-            <br>
-            <form action="#" method="post" id="formulario">
-                <div class="container">
 
-                    <!-- tarjeta izquierda -->
-                    <div class="row g-4">
+            <h1>Medios de contacto</h1>
 
-                        <div class="col-12 col-md-6">
-                            <div class="card h-100">
-                                <div class="card-body">
-                                    <h3>Información personal y medio de contacto</h3>
-                                    <div class="mb-3">
-                                        <label for="nombre" class="form-label">Nombre y apellido</label>
-                                        <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Ingresar tu nombre y apellido" required>
-                                    </div>
-                                    <br>
-                                    <div class="mb-3">
-                                        <label for="email" class="form-label">Correo electrónico</label>
-                                        <input type="email" class="form-control" id="email" name="email" placeholder="Ingresar tu correo electrónico" required>
-                                    </div>
-                                    <br>
-                                    <div class="mb-3">
-                                        <label for="cumpleanios" class="form-label">Fecha de nacimiento</label>
-                                        <input type="date" class="form-control" name="cumpleanios" id="cumpleanios" required>
-                                    </div>
-                                    <br>
-                                    <div class="mb-3">
-                                        <label for="telefono" class="form-label">Teléfono</label>
-                                        <input type="tel" class="form-control" name="telefono" id="telefono" placeholder="+1122334455" required>
+            <!-- MEDIOS DE CONTACTO -->
+            <section id="medios-contacto">
+                <figure>
+                    <img src="./img/contacto.webp" alt="Vista panorámica de Night City" id="imagen-contacto">
+                </figure>
+            </section>
+
+            <!-- INFORMACIÓN ÚTIL PARA TURISTAS -->
+            <section id="informacion-util" class="accordion acordeon-contacto">
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#desplegableInformacion" aria-expanded="false"
+                            aria-controls="desplegableInformacion">
+                            Información útil antes de viajar
+                        </button>
+                    </h2>
+                    <div id="desplegableInformacion" class="accordion-collapse collapse">
+
+                        <div class="accordion-body">
+
+                            <div class="row g-4">
+
+                                <!-- EMERGENCIAS -->
+                                <div class="col-12 col-md-6">
+                                    <div class="card">
+                                        <div class="card-body text-center">
+
+                                            <h3>Servicios de emergencia</h3>
+
+                                            <p>Conocé los medios de asistencia de Night City.</p>
+
+                                            <button type="button"
+                                                class="btn btn-info"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#modalEmergencias">
+                                                Más información
+                                            </button>
+
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
 
-                        <!-- tarjeta derecha -->
-                        <div class="col-12 col-md-6">
-                            <div class="card h-100">
-                                <div class="card-body">
-                                    <h3>Información del viaje</h3>
-                                    <div class="mb-3">
-                                        <label for="fecha" class="form-label">Fecha de viaje</label>
-                                        <input type="date" class="form-control" id="fecha" name="fecha" required>
-                                    </div>
-                                    <br>
-                                    <div class="mb-3">
-                                        <label for="dias" class="form-label">Cantidad de días</label>
-                                        <input type="number" class="form-control" id="dias" name="dias" min="1" placeholder="Cantidad de días a viajar" required>
-                                    </div>
-                                    <br>
-                                    <div class="mb-3">
-                                        <label for="personas" class="form-label">Cantidad de pasajeros</label>
-                                        <input type="number" class="form-control" id="personas" name="personas" min="1" placeholder="Cantidad de pasajeros a viajar" required>
-                                    </div>
-                                    <br>
-                                    <div class="mb-3">
-                                        <label for="distrito" class="form-label">Distrito a visitar</label>
-                                        <select name="distrito" id="distrito" class="form-select" required>
-                                            <option value="">Elegí un distrito</option>
-                                            <option value="watson">Watson</option>
-                                            <option value="westbrook">Westbrook</option>
-                                            <option value="heywood">Heywood</option>
-                                            <option value="pacifica">Pacifica</option>
-                                        </select>
-                                    </div>
-                                    <br>
-                                    <div class="mb-3">
-                                        <label for="distrito" class="form-label">Disponibilidad para viajar</label>
-                                        <select name="turno" id="turno" class="form-select" required>
-                                            <option value="">Eleji tu disponibilidad</option>
-                                            <option value="ma">Mañana</option>
-                                            <option value="ta">Tarde</option>
-                                            <option value="no">Noche</option>
-                                        </select>  
+                                <!-- OFICINA DE TURISMO -->
+                                <div class="col-12 col-md-6">
+                                    <div class="card">
+                                        <div class="card-body text-center">
+
+                                            <h3>Oficina de turismo</h3>
+
+                                            <p>Encontrá información para organizar tu visita.</p>
+
+                                            <button type="button"
+                                                class="btn btn-info"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#modalTurismo">
+                                                Más información
+                                            </button>
+
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
 
-                    </div>
-                    <br>
+                            </div> <!-- CIERRE DEL ROW -->
 
-                    <!-- tarjeta inferior -->
-                    <div class="row mt-4">
-                        <div class="col-12">
-                            <div class="card">
-                                <div class="card-body">
-                                    <label for="mensaje" class="form-label">Dejanos tu consulta</label>
-                                    <textarea name="mensaje" id="mensaje" rows="4" class="form-control" placeholder="Contanos qué te gustaría conocer de Night City"></textarea>
-                                </div>
-                            </div>
-                        </div>
+                        </div> <!-- CIERRE DEL ACCORDION-BODY -->
+
                     </div>
                 </div>
-                <br>
+            </section>
+
+            <!-- POP-UP DE EMERGENCIAS -->
+            <div class="modal fade" id="modalEmergencias" tabindex="-1"
+                aria-labelledby="tituloEmergencias" aria-hidden="true">
+
+                <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <i class="bi bi-shield-exclamation icono-encabezado"></i>
+                            <div class="titulo-popup">
+                                <h2 class="modal-title" id="tituloEmergencias">
+                                    Servicios de emergencia
+                                </h2>
+                                <span>NIGHT CITY · ASISTENCIA CIUDADANA</span>
+                            </div>
+
+                            <button type="button" class="btn-close"
+                                data-bs-dismiss="modal" aria-label="Cerrar">
+                            </button>
+
+                        </div>
+
+                        <div class="modal-body">
+                            <p class="descripcion-popup">
+                                Conocé los servicios de asistencia disponibles
+                                durante tu visita a Night City.
+                            </p>
+
+                            <!-- BOMBEROS -->
+                            <div class="tarjeta-emergencia">
+                                <div class="tarjeta-contacto">
+                                    <i class="bi bi-fire icono-contacto"></i>
+                                    <div class="texto-contacto">
+                                        <strong>Bomberos</strong>
+                                        <span>Asistencia ante incendios y situaciones de riesgo.</span>
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                                <div class="numero-emergencia">
+                                    <i class="bi bi-telephone"></i>
+                                    <span>Número de emergencia</span>
+                                    <strong>5318008</strong>
+                                </div>
+
+                            </div>
+
+                            <!-- SEGURIDAD CIUDADANA -->
+                            <div class="tarjeta-emergencia">
+
+                                <div class="tarjeta-contacto">
+                                    <i class="bi bi-shield-check icono-contacto"></i>
+                                    <div class="texto-contacto">
+                                        <strong>Seguridad ciudadana</strong>
+                                        <span>Orientación ante incidentes y situaciones de peligro.</span>
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                                <div class="numero-emergencia">
+                                    <i class="bi bi-telephone"></i>
+                                    <span>Número de emergencia</span>
+                                    <strong>7734558</strong>
+                                </div>
+
+                            </div>
+
+                            <!-- ASISTENCIA MÉDICA -->
+                            <div class="tarjeta-emergencia">
+
+                                <div class="tarjeta-contacto">
+                                    <i class="bi bi-heart-pulse icono-contacto"></i>
+                                    <div class="texto-contacto">
+                                        <strong>Asistencia médica</strong>
+                                        <span>Atención de emergencias y servicios médicos.</span>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="numero-emergencia">
+                                    <i class="bi bi-telephone"></i>
+                                    <span>Número de emergencia</span>
+                                    <strong>7734</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- FOOTER -->
+                        <div class="modal-footer">
+                            <small>
+                                Night City - El futuro está lleno de luces de neón.
+                                <br>Arasaka© 1916
+                            </small>
+                            <button type="button" class="btn btn-info" data-bs-dismiss="modal"> Cerrar </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- POP-UP DE OFICINA DE TURISMO -->
+            <div class="modal fade" id="modalTurismo" tabindex="-1" aria-labelledby="tituloTurismo" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <i class="bi bi-buildings icono-encabezado"></i>
+                            <div class="titulo-popup">
+                                <h2 class="modal-title" id="tituloTurismo">Oficina de Turismo</h2>
+                                <span>NIGHT CITY · CITY CENTER</span>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+                        </div>
+                        
+                        <!-- CONTENIDO DEL POP-UP -->
+                        <div class="modal-body">
+                            <p class="descripcion-popup">
+                                Nuestro centro de atención te ayuda a organizar
+                                tu visita y conocer los distritos de la ciudad.
+                            </p>
+                            <h3 class="subtitulo-popup">
+                                <i class="bi bi-broadcast-pin"></i>
+                                Medios de contacto
+                            </h3>
+
+                            <!-- CORREO ELECTRÓNICO -->
+                            <a class="tarjeta-contacto" href="https://mail.google.com/mail/?view=cm&fs=1&to=OhCarino%40example.com&su=Consulta%20turistica%20Night%20City" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-envelope icono-contacto"></i>
+                                <div class="texto-contacto">
+                                    <strong>Correo electrónico</strong>
+                                    <span>Enviar correo a Turismo</span>
+                                </div>
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+
+                            <!-- INSTAGRAM -->
+                            <a class="tarjeta-contacto" href="https://www.instagram.com/OhCariño/" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-instagram icono-contacto"></i>
+                                <div class="texto-contacto">
+                                    <strong>Instagram</strong>
+                                    <span>Visitar nuestro Instagram</span>
+                                </div>
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+
+                            <!-- WHATSAPP -->
+                            <a class="tarjeta-contacto" href="https://wa.me/OhCariño" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp icono-contacto"></i>
+                                <div class="texto-contacto">
+                                    <strong>WhatsApp</strong>
+                                    <span>Enviar mensaje por WhatsApp</span>
+                                </div>
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+
+                            <!-- UBICACIÓN -->
+                            <h3 class="subtitulo-popup">
+                                <i class="bi bi-geo-alt"></i>
+                                Ubicación
+                            </h3>
+                            <div class="tarjeta-ubicacion">
+                                <div class="tarjeta-contacto">
+                                    <i class="bi bi-geo-alt-fill icono-contacto"></i>
+                                    <div class="texto-contacto">
+                                        <strong>City Center, Night City</strong>
+                                        <span>Oficina central de atención turística</span>
+                                    </div>
+                                </div>
+                                <hr>
+                                <a href="https://www.google.com/maps/search/OhCariño" target="_blank" rel="noopener noreferrer">
+                                    <i class="bi bi-map"></i>
+                                    Ver ubicación de referencia
+                                </a>
+                            </div>
+
+                        </div>
+
+                        <!-- FOOTER DEL POP-UP -->
+                        <div class="modal-footer">
+                            <small>
+                                Night City - El futuro está lleno de luces de neón.
+                                <br>Arasaka© 1916
+                            </small>
+                            <button type="button" class="btn btn-info" data-bs-dismiss="modal">Cerrar</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORMULARIO DESPLEGABLE -->
+            <form action="#" method="post" id="formulario">
+
+                <!-- DESPLEGABLE DE CUPOS -->
+                <div class="accordion acordeon-contacto">
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#desplegableCupos" aria-expanded="false" aria-controls="desplegableCupos"> ¿Cómo conseguir un cupo? </button>
+                        </h2>
+
+                        <div id="desplegableCupos" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+
+                                <h3>Solicitá tu viaje a la Night City</h3>
+                                <br>
+
+                                <div class="container">
+                                    <div class="row g-4">
+
+                                        <!-- tarjeta izquierda -->
+                                        <div class="col-12 col-md-6">
+                                            <div class="card h-100">
+                                                <div class="card-body">
+
+                                                    <h3>Información personal y medio de contacto</h3>
+
+                                                    <div class="mb-3">
+                                                        <label for="nombre" class="form-label">Nombre y apellido</label>
+                                                        <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Ingresar tu nombre y apellido" required>
+                                                    </div>
+                                                    <br>
+
+                                                    <div class="mb-3">
+                                                        <label for="email" class="form-label">Correo electrónico</label>
+                                                        <input type="email" class="form-control" id="email" name="email" placeholder="Ingresar tu correo electrónico" required>
+                                                    </div>
+                                                    <br>
+
+                                                    <div class="mb-3">
+                                                        <label for="cumpleanios" class="form-label">Fecha de nacimiento</label>
+                                                        <input type="date" class="form-control" name="cumpleanios" id="cumpleanios" required>
+                                                    </div>
+                                                    <br>
+
+                                                    <div class="mb-3">
+                                                        <label for="telefono" class="form-label">Teléfono</label>
+                                                        <input type="tel" class="form-control" name="telefono" id="telefono" placeholder="+1122334455" required>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- tarjeta derecha -->
+                                        <div class="col-12 col-md-6">
+                                            <div class="card h-100">
+                                                <div class="card-body">
+
+                                                    <h3>Información del viaje</h3>
+
+                                                    <div class="mb-3">
+                                                        <label for="fecha" class="form-label">Fecha de viaje</label>
+                                                        <input type="date" class="form-control" id="fecha" name="fecha" required>
+                                                    </div>
+                                                    <br>
+
+                                                    <div class="mb-3">
+                                                        <label for="dias" class="form-label">Cantidad de días</label>
+                                                        <input type="number" class="form-control" id="dias" name="dias" min="1" placeholder="Cantidad de días a viajar" required>
+                                                    </div>
+                                                    <br>
+
+                                                    <div class="mb-3">
+                                                        <label for="personas" class="form-label">Cantidad de pasajeros</label>
+                                                        <input type="number" class="form-control" id="personas" name="personas" min="1" placeholder="Cantidad de pasajeros a viajar" required>
+                                                    </div>
+                                                    <br>
+
+                                                    <div class="mb-3">
+                                                        <label for="distrito" class="form-label">Distrito a visitar</label>
+                                                        <select name="distrito" id="distrito" class="form-select" required>
+                                                            <option value="">Elegí un distrito</option>
+                                                            <option value="watson">Watson</option>
+                                                            <option value="westbrook">Westbrook</option>
+                                                            <option value="heywood">Heywood</option>
+                                                            <option value="pacifica">Pacifica</option>
+                                                        </select>
+                                                    </div>
+                                                    <br>
+
+                                                    <div class="mb-3">
+                                                        <label for="turno" class="form-label">Disponibilidad para viajar</label>
+                                                        <select name="turno" id="turno" class="form-select" required>
+                                                            <option value="">Elegí tu disponibilidad</option>
+                                                            <option value="ma">Mañana</option>
+                                                            <option value="ta">Tarde</option>
+                                                            <option value="no">Noche</option>
+                                                        </select>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- DESPLEGABLE DE CONSULTAS -->
+                <div class="accordion acordeon-contacto">
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#desplegableConsulta" aria-expanded="false" aria-controls="desplegableConsulta"> Dejanos tu consulta </button>
+                        </h2>
+
+                        <div id="desplegableConsulta" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+
+                                <div class="card">
+                                    <div class="card-body">
+
+                                        <label for="mensaje" class="form-label">Contanos qué te gustaría conocer de Night City</label>
+
+                                        <textarea name="mensaje" id="mensaje" rows="4" class="form-control" placeholder="Escribí tu consulta aquí..."></textarea>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
                 <!-- boton -->
                 <div class="row mt-4">
                     <div class="col-12 text-center">
-                        <button type="submit" class="btn btn-info btn-lg">
-                            Enviar solicitud
-                        </button>
+                        <button type="submit" class="btn btn-info btn-lg"> Enviar solicitud </button>
                     </div>
                 </div>
                 <p id="mensaje-formulario" role="status"></p>
@@ -152,8 +461,8 @@
         <footer>
             <small>Night City - El futuro está lleno de luces de neón. <br>
                 Arasaka© 1916
-        </small>
-    </footer>
+            </small>
+        </footer>
         <script src="./JavaScript/script.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     </body>

@@ -98,3 +98,17 @@ campos.forEach(function(campo) {
     actualizarColor();
 });
 
+const imagenesContacto = document.querySelectorAll('#medios-contacto figure img');
+
+/* AMPLIACIÓN DE IMÁGENES DE CONTACTO */
+
+imagenesContacto.forEach((imagen) => {
+    imagen.style.cursor = 'pointer';
+
+    imagen.addEventListener('click', () => {
+        imagenGrande.src = imagen.src;
+        imagenGrande.alt = imagen.alt;
+
+        visor.style.display = 'flex';
+    });
+});

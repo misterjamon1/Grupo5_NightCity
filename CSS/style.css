@@ -655,3 +655,483 @@ small{
     transform: scale(0.95);
     box-shadow: 0 0 5px var(--color-acento);
 }
+
+
+/* SECCIÓN MEDIOS DE CONTACTO */
+
+#medios-contacto {
+    width: 95%;
+    margin: 0 auto 2rem auto;
+    padding: 2rem;
+    background-color: rgba(0, 0, 0, 0.85);
+    border: 1px solid var(--color-acento);
+    border-radius: 25px;
+}
+
+#medios-contacto figure {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    width: 100%;
+}
+
+#medios-contacto figure img {
+    width: 85%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+
+/* INFORMACIÓN ÚTIL PARA TURISTAS */
+
+#informacion-util .card {
+    background-color: rgba(0, 0, 0, 0.85);
+    border: 1px solid var(--color-acento);
+    border-radius: 12px;
+    color: var(--color-texto);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#informacion-util .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 12px var(--color-acento);
+}
+
+#informacion-util .card h3 {
+    color: var(--color-acento);
+}
+
+#informacion-util .card p {
+    color: var(--color-texto);
+}
+
+
+/* POP-UPS DE CONTACTO */
+
+#modalEmergencias .modal-content,
+#modalTurismo .modal-content {
+    background-color: rgba(0, 0, 0, 0.95);
+    color: var(--color-texto);
+    border: 1px solid var(--color-acento);
+    border-radius: 15px;
+    box-shadow: 0 0 15px var(--color-acento);
+    overflow: hidden;
+}
+
+
+/* ENCABEZADOS DE LOS POP-UPS */
+
+#modalEmergencias .modal-header,
+#modalTurismo .modal-header {
+    background-color: color-mix(in srgb, var(--color-header) 65%, transparent);
+    border-bottom: 1px solid var(--color-acento);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#modalEmergencias .icono-encabezado,
+#modalTurismo .icono-encabezado {
+    color: var(--color-acento);
+    font-size: 2rem;
+}
+
+#modalEmergencias .titulo-popup,
+#modalTurismo .titulo-popup {
+    flex: 1;
+}
+
+#modalEmergencias .titulo-popup h2,
+#modalTurismo .titulo-popup h2 {
+    text-align: left;
+    margin: 0;
+}
+
+#modalEmergencias .titulo-popup span,
+#modalTurismo .titulo-popup span {
+    color: var(--color-texto-general);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+}
+
+/* CRUZ DE CIERRE */
+
+#modalEmergencias .btn-close,
+#modalTurismo .btn-close {
+    filter: invert(1);
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+#modalEmergencias .btn-close:hover,
+#modalTurismo .btn-close:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+
+/* CONTENIDO DE LOS POP-UPS */
+
+#modalEmergencias .modal-body,
+#modalTurismo .modal-body {
+    padding: 1.5rem;
+    color: var(--color-texto);
+}
+
+/* DESCRIPCIÓN PRINCIPAL */
+
+#modalEmergencias .descripcion-popup,
+#modalTurismo .descripcion-popup {
+    margin: 0 0 1.5rem;
+    text-align: center;
+    color: var(--color-texto);
+}
+
+/* SUBTÍTULOS DE TURISMO */
+
+#modalTurismo .subtitulo-popup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-acento);
+    text-align: left;
+    font-size: 1rem;
+    text-transform: uppercase;
+    margin: 1.5rem 0 1rem;
+}
+
+#modalTurismo .subtitulo-popup::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-acento);
+    opacity: 0.4;
+}
+
+
+/* TARJETAS INTERNAS DE CONTACTO */
+
+#modalEmergencias .tarjeta-contacto,
+#modalTurismo .tarjeta-contacto {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 12px;
+    background-color: color-mix(in srgb, var(--color-header) 20%, var(--color-fondo));
+    border: 1px solid color-mix(in srgb, var(--color-acento) 40%, transparent);
+    border-radius: 10px;
+    color: var(--color-texto);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+
+/* ICONOS DE LAS TARJETAS */
+
+#modalEmergencias .icono-contacto,
+#modalTurismo .icono-contacto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    font-size: 1.5rem;
+    color: var(--color-acento);
+    background-color: color-mix(in srgb, var(--color-acento) 15%, transparent);
+    border-radius: 8px;
+}
+
+
+/* TEXTO DE LAS TARJETAS */
+
+#modalEmergencias .texto-contacto,
+#modalTurismo .texto-contacto {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    text-align: left;
+}
+
+#modalEmergencias .texto-contacto strong,
+#modalTurismo .texto-contacto strong {
+    color: var(--color-texto);
+    font-size: 1rem;
+}
+
+#modalEmergencias .texto-contacto span,
+#modalTurismo .texto-contacto span {
+    color: var(--color-texto-general);
+    font-size: 0.85rem;
+}
+
+
+/* ICONO DE ENLACE EXTERNO */
+
+#modalTurismo .bi-box-arrow-up-right {
+    color: var(--color-acento);
+}
+
+
+/* ANIMACIÓN DE LAS TARJETAS CLIQUEABLES */
+
+#modalTurismo a.tarjeta-contacto:hover {
+    border-color: var(--color-acento);
+    box-shadow: 0 0 10px var(--color-acento);
+    transform: translateY(-3px);
+}
+
+#modalTurismo a.tarjeta-contacto:hover span {
+    color: var(--color-primario);
+}
+
+
+/* TARJETAS DE EMERGENCIAS */
+
+#modalEmergencias .tarjeta-emergencia {
+    background-color: color-mix(in srgb, var(--color-header) 20%, var(--color-fondo));
+    border: 1px solid color-mix(in srgb, var(--color-acento) 40%, transparent);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+
+/* EVITAR RECUADROS DUPLICADOS */
+
+#modalEmergencias .tarjeta-emergencia .tarjeta-contacto {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+
+/* SEPARADOR INTERNO */
+
+#modalEmergencias .tarjeta-emergencia hr {
+    border-color: var(--color-acento);
+    opacity: 0.3;
+    margin: 12px 0;
+}
+
+
+/* NÚMEROS DE EMERGENCIA */
+
+#modalEmergencias .numero-emergencia {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--color-texto-general);
+    font-size: 0.85rem;
+}
+
+#modalEmergencias .numero-emergencia strong {
+    margin-left: auto;
+    color: var(--color-acento);
+    font-size: 1.1rem;
+}
+
+
+/* ANIMACIÓN DE LAS TARJETAS DE EMERGENCIA */
+
+#modalEmergencias .tarjeta-emergencia:hover {
+    border-color: var(--color-acento);
+    box-shadow: 0 0 10px var(--color-acento);
+    transform: translateY(-3px);
+}
+
+#modalEmergencias .tarjeta-emergencia:hover .numero-emergencia strong {
+    color: var(--color-primario);
+}
+
+
+/* BARRA DE DESPLAZAMIENTO DE LOS POP-UPS */
+
+#modalEmergencias .modal-body,
+#modalTurismo .modal-body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-acento) var(--color-fondo);
+}
+
+
+/* TARJETA DE UBICACIÓN */
+
+#modalTurismo .tarjeta-ubicacion {
+    background-color: color-mix(in srgb, var(--color-header) 20%, var(--color-fondo));
+    border: 1px solid color-mix(in srgb, var(--color-acento) 40%, transparent);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+
+/* EVITAR RECUADROS DUPLICADOS */
+
+#modalTurismo .tarjeta-ubicacion .tarjeta-contacto {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* SEPARADOR INTERNO */
+
+#modalTurismo .tarjeta-ubicacion hr {
+    border-color: var(--color-acento);
+    opacity: 0.3;
+    margin: 12px 0;
+}
+
+
+/* ENLACE DE UBICACIÓN */
+
+#modalTurismo .tarjeta-ubicacion a {
+    color: var(--color-texto-general);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+#modalTurismo .tarjeta-ubicacion a:hover {
+    color: var(--color-primario);
+}
+
+
+/* ANIMACIÓN DE LA TARJETA */
+
+#modalTurismo .tarjeta-ubicacion:hover {
+    border-color: var(--color-acento);
+    box-shadow: 0 0 10px var(--color-acento);
+    transform: translateY(-3px);
+}
+
+
+/* FOOTER DE LOS POP-UPS */
+
+#modalEmergencias .modal-footer,
+#modalTurismo .modal-footer {
+    background-color: color-mix(in srgb, var(--color-header) 65%, transparent);
+    border-top: 1px solid var(--color-acento);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 1rem;
+}
+
+
+/* TEXTO DEL FOOTER */
+
+#modalEmergencias .modal-footer small,
+#modalTurismo .modal-footer small {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: var(--color-primario);
+    text-shadow: 2px 2px 5px var(--color-fondo);
+}
+
+
+/* ANIMACIÓN DEL BOTÓN CERRAR */
+
+#modalEmergencias .modal-footer .btn,
+#modalTurismo .modal-footer .btn {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#modalEmergencias .modal-footer .btn:hover,
+#modalTurismo .modal-footer .btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 12px var(--color-acento);
+}
+
+#modalEmergencias .modal-footer .btn:active,
+#modalTurismo .modal-footer .btn:active {
+    transform: scale(0.95);
+}
+
+
+/* DESPLEGABLES DE CONTACTO */
+
+.acordeon-contacto {
+    width: 95%;
+    margin: 0 auto 1.5rem;
+}
+
+
+/* RECUADRO DEL DESPLEGABLE */
+
+.acordeon-contacto .accordion-item {
+    background-color: rgba(0, 0, 0, 0.85);
+    border: 1px solid var(--color-acento);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+
+/* TÍTULO DEL DESPLEGABLE */
+
+.acordeon-contacto .accordion-button {
+    background-color: rgba(0, 0, 0, 0.85);
+    color: var(--color-acento);
+    font-size: 1.25rem;
+    font-weight: bold;
+    padding: 1.25rem;
+    justify-content: center;
+    box-shadow: none;
+}
+
+
+/* AL PASAR EL MOUSE */
+
+.acordeon-contacto .accordion-button:hover {
+    background-color: color-mix(in srgb, var(--color-header) 45%, var(--color-fondo));
+}
+
+
+/* DESPLEGABLE ABIERTO */
+
+.acordeon-contacto .accordion-button:not(.collapsed) {
+    background-color: color-mix(in srgb, var(--color-header) 65%, transparent);
+    color: var(--color-texto);
+    border-bottom: 1px solid var(--color-acento);
+}
+
+
+/* FLECHA DEL DESPLEGABLE */
+
+.acordeon-contacto .accordion-button::after {
+    position: absolute;
+    right: 1.25rem;
+    filter: invert(1);
+}
+
+
+/* CONTENIDO DEL DESPLEGABLE */
+
+.acordeon-contacto .accordion-body {
+    padding: 1.5rem;
+    color: var(--color-texto);
+}
+
+
+/* RESPLANDOR AL PASAR EL MOUSE */
+
+.acordeon-contacto .accordion-item:hover {
+    box-shadow: 0 0 10px var(--color-acento);
+}
+
+
+/* ESPACIO ENTRE EL TÍTULO Y LA FLECHA */
+
+.acordeon-contacto .accordion-button {
+    padding-inline: 3rem;
+}
