@@ -349,16 +349,30 @@ small{
 
 
 /* Tarjetas */
+#lugares .row {
+    align-items: flex-start;
+}
+
 #lugares .card {
+    display: flex;
+    flex-direction: column;
     background-color: rgba(0, 0, 0, 0.88);
     color: white;
     border: 1px solid var(--color-acento);
     border-radius: 12px;
     overflow: hidden;
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
-    height:auto;
-    align-self: start;
+
+    /* Todas las tarjetas cerradas tienen la misma altura */
+    height: 660px;
+    min-height: 0;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* La tarjeta abierta puede crecer */
+#lugares .card:has(.collapse.show),
+#lugares .card:has(.collapsing) {
+    height: auto;
 }
 
 #lugares .card:hover {
@@ -366,79 +380,113 @@ small{
     box-shadow: 0 0 12px var(--color-acento);
 }
 
+/* Contenido interno */
+#lugares .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.2rem;
+}
+
+
 /* Título */
 #lugares .card-title {
-    color: var(--color-primario);
+    display: block;
+    color: white;
     text-align: center;
     font-size: 1.4rem;
+    margin-bottom: 1rem;
 }
 
 /* Imagen */
 #lugares figure {
     display: block;
     width: 100%;
+    margin: 0 0 1rem;
 }
 
 #lugares figure img {
+    display: block;
     width: 100%;
     height: 190px;
     object-fit: cover;
+    border-radius: 8px;
 }
 
-/* Figcaption */
+/* Descripción de imagen */
 #lugares figcaption {
     color: var(--color-acento);
     text-align: center;
     font-size: 0.85rem;
+    margin-top: 8px;
+    min-height: 4.5rem;
 }
 
-/* Botón leer más */
+/* Botón */
 #lugares .btn-leer {
     display: block;
     width: 100%;
+    margin-top: auto;
     border-color: var(--color-acento);
     color: var(--color-acento);
-    transition: 0.3s;
 }
 
-#lugares .btn-leer:hover {
-    background-color: var(--color-acento);
-    color: black;
+/* Botón para cerrar la información desplegada */
+#lugares .btn-leer-menos {
+    display: block;
+    width: 100%;
+    margin-top: 1rem;
+    border-color: var(--color-acento);
+    color: var(--color-acento);
+}
+
+/* Al abrir una tarjeta, ocultar su botón "Leer más" */
+#lugares .card-body:has(.collapse.show) > .btn-leer,
+#lugares .card-body:has(.collapse.collapsing) > .btn-leer {
+    display: none;
 }
 
 /* Información desplegable */
-#lugares .collapse h3 {
+#lugares .collapse h3,
+#lugares .collapsing h3 {
     color: var(--color-acento);
     font-size: 1.1rem;
-    text-align: left;
+    text-align: center;
 }
 
 #lugares .collapse p,
-#lugares .collapse li {
+#lugares .collapse li,
+#lugares .collapsing p,
+#lugares .collapsing li {
     color: white;
     font-size: 0.9rem;
-    text-align: left;
-}
-/* Contenido interno de la tarjeta */
-#lugares .card-body {
-    display: flex;
-    flex-direction: column;
-    padding: 1.2rem;
-}
-
-/* Título */
-#lugares .card-title {
-    color: white;
     text-align: center;
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
-    display: flex;
-    flex-direction: column;
 }
 
-/* Botón al final de la tarjeta */
-#lugares .btn-leer {
-    margin-top: 10px;
+/* Centrar las listas */
+#lugares .collapse ul,
+#lugares .collapsing ul {
+    padding-left: 0;
+    list-style-position: inside;
+    text-align: center;
+}
+
+/* Corregir espacios de las secciones internas de las tarjetas */
+#lugares .card section {
+    margin-bottom: 1rem;
+    padding-bottom: 0;
+}
+
+/* Evitar desplazamientos horizontales al aparecer la barra */
+html {
+    scrollbar-gutter: stable;
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 767px) {
+    #lugares .card {
+        height: 660px;
+    }
 }
 
 #datos {
