@@ -270,3 +270,20 @@ if (publicidadOverlay) {
         publicidadOverlay.close();
     });
 }
+
+/* BOTÓN VER FOTOS */
+
+const botonesVerFotos = document.querySelectorAll('.btn-ver-mas');
+
+botonesVerFotos.forEach((boton) => {
+    boton.addEventListener('click', () => {
+        const articulo = boton.closest('article');
+        const fotos = articulo.querySelector('.fotos-barrio');
+
+        fotos.classList.toggle('abierto');
+
+        const estaAbierto = fotos.classList.contains('abierto');
+        boton.textContent = estaAbierto ? 'Ocultar fotos' : 'Ver fotos';
+        boton.setAttribute('aria-expanded', estaAbierto);
+    });
+});
