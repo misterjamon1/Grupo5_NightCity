@@ -202,7 +202,40 @@ if (publicidadOverlay) {
         } while (numeroAleatorio === ultimoAnuncio && anuncios.length > 1);
 
         ultimoAnuncio = numeroAleatorio;
-        const anuncio = anuncios[numeroAleatorio];
+        
+        const anuncios = [
+            {
+                imagen: './img/Publicidad/VelvetKingdom.jpg',
+                titulo: 'Velvet <span>Kingdom</span>',
+                eslogan: 'Every wish has a price.',
+                tema: 'velvet-kingdom'
+            },
+            {
+                imagen: './img/Publicidad/IdolFever.jpg',
+                titulo: 'Idol <span>Fever</span>',
+                eslogan: 'Become their favorite.',
+                tema: 'idol-fever'
+            },
+            {
+                imagen: './img/Publicidad/SummerSecrets.jpg',
+                titulo: 'Summer <span>Secrets</span>',
+                eslogan: 'Some memories stay forever.',
+                tema: 'summer-secrets'
+            },
+            {
+                imagen: './img/Publicidad/PrivateConnection.jpg',
+                titulo: 'Private <span>Connection</span>',
+                eslogan: "You're her favorite notification.",
+                tema: 'private-connection'
+            },
+            {
+                imagen: './img/Publicidad/NeonPulse.jpg',
+                titulo: 'Neon <span>Pulse</span>',
+                eslogan: 'Unlock a new sensation.',
+                tema: 'neon-pulse'
+            }
+        ];
+
         publicidadTitulo.innerHTML = anuncio.titulo;
         publicidadEslogan.textContent = anuncio.eslogan;
 
