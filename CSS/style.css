@@ -1,3 +1,6 @@
+/* TIPOGRAFÍAS DE LAS PUBLICIDADES */
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Cormorant+Garamond:ital,wght@1,500&family=Lora:ital@1&family=Montserrat:wght@400;600;800&family=Nunito:wght@400;800&family=Orbitron:wght@400;800&family=Pacifico&family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@400;600;800&family=Rajdhani:wght@500;700&family=Space+Mono&display=swap');
+
 /*Paleta de colores*/
 :root{
     --color-header: #467fa1;
@@ -78,7 +81,7 @@ header{
 .container-fluid .menu{
     text-decoration: none;
     font-size: 22.5px;
-    font-weight: 1200px;
+    font-weight: 900;
     text-shadow: 2px 2px 5px var(--color-fondo);
 }
 
@@ -101,7 +104,7 @@ header{
     color: var(--color-primario);
     text-decoration: none;
     font-size: 22.5px;
-    font-weight: 1200px;
+    font-weight: 900;
     text-shadow: 2px 2px 5px var(--color-fondo);
     padding: 0 30px;
 }
@@ -311,7 +314,7 @@ section{
 
 figure{
     display: grid;
-    grid-template-rows: repeat(auto-fit, minmax(200px, 1 fr));
+    grid-template-rows: repeat(auto-fit, minmax(200px, 1fr));
     gap: 15px;
     justify-content: center;
 }
@@ -342,7 +345,7 @@ footer{
 small{
     color: var(--color-primario);
     text-decoration: none;
-    font-weight: 900px;
+    font-weight: 900;
     text-shadow: 2px 2px 5px var(--color-fondo);
     padding: 0 15px;
 }
@@ -1124,9 +1127,7 @@ html {
     transition: box-shadow 0.3s ease;
 }
 
-
 /* TÍTULO DEL DESPLEGABLE */
-
 .acordeon-contacto .accordion-button {
     background-color: rgba(0, 0, 0, 0.85);
     color: var(--color-acento);
@@ -1137,49 +1138,518 @@ html {
     box-shadow: none;
 }
 
-
 /* AL PASAR EL MOUSE */
-
 .acordeon-contacto .accordion-button:hover {
     background-color: color-mix(in srgb, var(--color-header) 45%, var(--color-fondo));
 }
 
-
 /* DESPLEGABLE ABIERTO */
-
 .acordeon-contacto .accordion-button:not(.collapsed) {
     background-color: color-mix(in srgb, var(--color-header) 65%, transparent);
     color: var(--color-texto);
     border-bottom: 1px solid var(--color-acento);
 }
 
-
 /* FLECHA DEL DESPLEGABLE */
-
 .acordeon-contacto .accordion-button::after {
     position: absolute;
     right: 1.25rem;
     filter: invert(1);
 }
 
-
 /* CONTENIDO DEL DESPLEGABLE */
-
 .acordeon-contacto .accordion-body {
     padding: 1.5rem;
     color: var(--color-texto);
 }
 
-
 /* RESPLANDOR AL PASAR EL MOUSE */
-
 .acordeon-contacto .accordion-item:hover {
     box-shadow: 0 0 10px var(--color-acento);
 }
 
-
 /* ESPACIO ENTRE EL TÍTULO Y LA FLECHA */
-
 .acordeon-contacto .accordion-button {
     padding-inline: 3rem;
+}
+
+
+/* NOTIFICACIÓN DEL FORMULARIO DE CONTACTO */
+#formulario #mensaje-formulario {
+    width: fit-content;
+    max-width: 90%;
+    margin: 1.5rem auto;
+    padding: 15px 25px;
+    background-color: rgba(0, 0, 0, 0.90);
+    border: 1px solid currentColor;
+    border-radius: 10px;
+    box-shadow: 0 0 12px currentColor;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* NOTIFICACIÓN VISIBLE */
+#formulario #mensaje-formulario.mensaje-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* OCULTAR EL RECUADRO CUANDO NO HAY MENSAJE */
+#formulario #mensaje-formulario:empty {
+    display: none;
+}
+
+/* PUBLICIDAD EMERGENTE */
+
+#publicidad-overlay {
+    --publicidad-fondo1: #8b3b71;
+    --publicidad-fondo2: #342044;
+    --publicidad-acento: #ff9ac4;
+    --publicidad-boton: #a93269;
+
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    color: white;
+    background: linear-gradient(
+        120deg,
+        var(--publicidad-fondo1),
+        var(--publicidad-fondo2)
+    );
+    overflow: auto;
+}
+
+#publicidad-overlay[open] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#publicidad-overlay::backdrop {
+    background-color: black;
+}
+
+/* DECORACIÓN DEL FONDO */
+
+#publicidad-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(255, 255, 255, 0.06);
+    clip-path: polygon(0 0, 48% 0, 38% 100%, 0 100%);
+    pointer-events: none;
+}
+
+/* CONTENIDO DE LA PUBLICIDAD */
+
+.publicidad-contenido {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5%;
+    width: 90%;
+    max-width: 1600px;
+    padding: 60px 20px;
+}
+
+/* ILUSTRACIÓN */
+
+.publicidad-ilustracion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#publicidad-img {
+    display: block;
+    width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* INFORMACIÓN DEL VIDEOJUEGO */
+
+.publicidad-informacion {
+    text-align: center;
+}
+
+#publicidad-titulo {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: clamp(3rem, 6vw, 7rem);
+    line-height: 1;
+    color: white;
+    text-shadow: none;
+    margin-bottom: 25px;
+}
+
+#publicidad-titulo span {
+    display: block;
+    color: var(--publicidad-acento);
+}
+
+#publicidad-eslogan {
+    color: white;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: none;
+    margin-bottom: 40px;
+}
+
+/* BOTÓN FREE TO PLAY */
+
+#publicidad-jugar {
+    width: 80%;
+    max-width: 400px;
+    padding: 18px 25px;
+    background-color: var(--publicidad-boton);
+    border: 2px solid var(--publicidad-acento);
+    border-radius: 8px;
+    color: white;
+    font-size: 1.4rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#publicidad-jugar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px var(--publicidad-acento);
+}
+
+/* ETIQUETA PUBLICITARIA */
+
+.etiqueta-publicidad {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+}
+
+/* BOTÓN PARA CERRAR */
+
+#cerrar-publicidad {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.65);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+#cerrar-publicidad:hover {
+    background-color: black;
+}
+
+/* PUBLICIDAD EN CELULARES */
+@media (max-width: 768px) {
+    .publicidad-contenido {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    #publicidad-img {
+        max-height: 40vh;
+    }
+    #publicidad-titulo {
+        font-size: 3rem;
+    }
+    #publicidad-eslogan {
+        font-size: 0.8rem;
+        margin-bottom: 20px;
+    }
+}
+
+
+/* PALETAS DE LAS PUBLICIDADES */
+
+/* VELVET KINGDOM */
+#publicidad-overlay.velvet-kingdom {
+    --publicidad-fondo1: #8b3b71;
+    --publicidad-fondo2: #342044;
+    --publicidad-acento: #ffb1d5;
+    --publicidad-boton: #a93269;
+}
+
+/* IDOL FEVER */
+#publicidad-overlay.idol-fever {
+    --publicidad-fondo1: #bd387e;
+    --publicidad-fondo2: #54206c;
+    --publicidad-acento: #ffc2e5;
+    --publicidad-boton: #df398e;
+}
+
+/* SUMMER SECRETS */
+#publicidad-overlay.summer-secrets {
+    --publicidad-fondo1: #45a8bd;
+    --publicidad-fondo2: #18567f;
+    --publicidad-acento: #ffe6ad;
+    --publicidad-boton: #dc9346;
+}
+
+/* PRIVATE CONNECTION */
+#publicidad-overlay.private-connection {
+    --publicidad-fondo1: #8955ae;
+    --publicidad-fondo2: #33254f;
+    --publicidad-acento: #f5b2db;
+    --publicidad-boton: #a34b9a;
+}
+
+/* NEON PULSE */
+#publicidad-overlay.neon-pulse {
+    --publicidad-fondo1: #414d8a;
+    --publicidad-fondo2: #161b38;
+    --publicidad-acento: #a9c4ff;
+    --publicidad-boton: #5368b9;
+}
+
+/* IDENTIDAD VISUAL DE LAS PUBLICIDADES */
+.publicidad-informacion {
+    position: relative;
+    min-width: 0;
+}
+
+/* SÍMBOLOS DECORATIVOS */
+.publicidad-informacion::before {
+    display: block;
+    color: var(--publicidad-acento);
+    font-size: 2rem;
+    margin-bottom: 20px;
+    line-height: 1;
+}
+
+/* DECORACIÓN DEL ESLOGAN */
+#publicidad-eslogan::before,
+#publicidad-eslogan::after {
+    color: var(--publicidad-acento);
+    margin: 0 8px;
+}
+
+
+/* IDENTIDAD VISUAL - VELVET KINGDOM */
+.velvet-kingdom .publicidad-informacion::before {
+    content: "❦ ── ✧ ── ❦";
+}
+.velvet-kingdom #publicidad-titulo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+}
+.velvet-kingdom #publicidad-titulo span {
+    font-style: normal;
+}
+.velvet-kingdom #publicidad-eslogan {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 1px;
+}
+.velvet-kingdom #publicidad-jugar {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    border-radius: 4px;
+}
+
+/* IDENTIDAD VISUAL - IDOL FEVER */
+.idol-fever .publicidad-informacion::before {
+    content: "✧ ★ ♫ ★ ✧";
+}
+.idol-fever #publicidad-titulo {
+    font-family: 'Bangers', Impact, sans-serif;
+    font-style: normal;
+    font-size: clamp(3rem, 8vw, 8rem);
+    letter-spacing: 5px;
+    transform: rotate(-4deg);
+    text-shadow: 4px 4px 0 #54206c;
+}
+.idol-fever #publicidad-titulo span::after {
+    content: "!";
+}
+.idol-fever #publicidad-eslogan {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 1px;
+}
+.idol-fever #publicidad-eslogan::before,
+.idol-fever #publicidad-eslogan::after {
+    content: "♪";
+}
+.idol-fever #publicidad-jugar {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    border-radius: 50px;
+}
+
+/* IDENTIDAD VISUAL - SUMMER SECRETS */
+.summer-secrets .publicidad-informacion::before {
+    content: "── ☼ ──";
+    font-size: 2.5rem;
+}
+.summer-secrets #publicidad-titulo {
+    font-family: 'Pacifico', cursive;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.3;
+}
+.summer-secrets #publicidad-titulo span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.55em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    margin-top: 15px;
+}
+.summer-secrets #publicidad-eslogan {
+    font-family: 'Lora', Georgia, serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    text-transform: none;
+    letter-spacing: 1px;
+}
+.summer-secrets #publicidad-jugar {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    border-radius: 50px;
+}
+
+/* IDENTIDAD VISUAL - PRIVATE CONNECTION */
+.private-connection .publicidad-informacion::before {
+    content: "♡ 1 NEW";
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--publicidad-acento);
+    border-radius: 30px;
+    padding: 8px 18px;
+}
+.private-connection #publicidad-titulo {
+    font-family: 'Nunito', sans-serif;
+    font-style: normal;
+    font-weight: 800;
+}
+.private-connection #publicidad-titulo span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58em;
+    letter-spacing: -2px;
+    margin-top: 10px;
+}
+.private-connection #publicidad-titulo span::after {
+    content: "_";
+}
+.private-connection #publicidad-eslogan {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    text-transform: none;
+    letter-spacing: 0;
+}
+.private-connection #publicidad-jugar {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    border-radius: 15px;
+}
+.private-connection #publicidad-jugar::after {
+    content: " ♡";
+}
+
+/* IDENTIDAD VISUAL - NEON PULSE */
+.neon-pulse .publicidad-informacion::before {
+    content: "";
+    width: 160px;
+    height: 35px;
+    margin: 0 auto 25px;
+    background-color: var(--publicidad-acento);
+    clip-path: polygon(
+        0 48%, 30% 48%, 38% 15%,
+        48% 85%, 58% 30%, 65% 48%,
+        100% 48%, 100% 54%, 64% 54%,
+        59% 43%, 48% 100%, 37% 29%,
+        31% 54%, 0 54%
+    );
+}
+.neon-pulse #publicidad-titulo {
+    font-family: 'Orbitron', sans-serif;
+    font-style: normal;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    font-size: clamp(2.5rem, 5vw, 6rem);
+}
+.neon-pulse #publicidad-titulo span {
+    font-style: italic;
+    letter-spacing: 4px;
+    margin-top: 10px;
+    text-shadow: 0 0 20px rgba(169, 196, 255, 0.4);
+}
+.neon-pulse #publicidad-eslogan {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+}
+.neon-pulse #publicidad-jugar {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    border-radius: 0;
+    clip-path: polygon(
+        5% 0, 100% 0, 100% 75%,
+        95% 100%, 0 100%, 0 25%
+    );
+}
+.neon-pulse #publicidad-jugar::after {
+    content: " »";
+}
+
+
+/* ADAPTACIÓN DE LAS IDENTIDADES VISUALES */
+@media (max-width: 768px) {
+    #publicidad-overlay #publicidad-titulo {
+        font-size: clamp(2rem, 10vw, 3.5rem);
+    }
+    #publicidad-overlay #publicidad-eslogan {
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+    #publicidad-overlay #publicidad-jugar {
+        font-size: 1rem;
+    }
+    .publicidad-informacion::before {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+    .summer-secrets #publicidad-titulo span {
+        letter-spacing: 4px;
+    }
+    .private-connection #publicidad-titulo span {
+        letter-spacing: -1px;
+    }
+    .neon-pulse #publicidad-titulo {
+        letter-spacing: 3px;
+    }
 }

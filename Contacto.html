@@ -310,7 +310,7 @@
             </div>
 
             <!-- FORMULARIO DESPLEGABLE -->
-            <form action="#" method="post" id="formulario">
+            <form action="#" method="post" id="formulario" novalidate>
 
                 <!-- DESPLEGABLE DE CUPOS -->
                 <div class="accordion acordeon-contacto">
@@ -463,6 +463,25 @@
                 Arasaka© 1916
             </small>
         </footer>
+
+        <!-- PUBLICIDAD EMERGENTE -->
+        <dialog id="publicidad-overlay" aria-label="Publicidad">
+            <span class="etiqueta-publicidad">Ad</span>
+            <button type="button" id="cerrar-publicidad" aria-label="Cerrar publicidad">
+                <i class="bi bi-x-lg"></i>
+            </button>
+            <div class="publicidad-contenido">
+                <div class="publicidad-ilustracion">
+                    <img id="publicidad-img" alt="Publicidad de videojuego">
+                </div>
+                <div class="publicidad-informacion">
+                    <h2 id="publicidad-titulo"></h2>
+                    <p id="publicidad-eslogan"></p>
+                    <button type="button" id="publicidad-jugar">FREE TO PLAY</button>
+                </div>
+            </div>
+        </dialog>
+
         <script src="./JavaScript/script.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     </body>
